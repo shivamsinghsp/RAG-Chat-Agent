@@ -1,0 +1,5 @@
+DocumentCompressorPipeline: []
+EmbeddingsFilter: []
+EmbeddingsRedundantFilter: ['langchain_community.document_transformers.embeddings_redundant_filter']
+LongContextReorder: ['langchain_community.document_transformers.long_context_reorder']
+ContextualCompressionRetriever: []

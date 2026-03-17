@@ -1,0 +1,5 @@
+OK: from langchain_text_splitters import CharacterTextSplitter
+OK: from langchain_classic.retrievers.document_compressors import DocumentCompressorPipeline, EmbeddingsFilter
+OK: from langchain_community.document_transformers import EmbeddingsRedundantFilter, LongContextReorder
+OK: from langchain_classic.retrievers import ContextualCompressionRetriever
+FAIL: from langchain_community.document_compressors.cohere_rerank import CohereRerank -> ModuleNotFoundError: No module named 'langchain_community.document_compressors.cohere_rerank'

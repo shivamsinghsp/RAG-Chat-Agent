@@ -1,0 +1,20 @@
+﻿OK: from langchain_classic.chains import ConversationalRetrievalChain
+OK: from langchain_classic.memory import ConversationBufferMemory
+OK: from langchain_classic.memory import ConversationSummaryBufferMemory
+OK: from langchain_classic.retrievers.document_compressors import DocumentCompressorPipeline
+OK: from langchain_classic.retrievers.document_compressors import EmbeddingsFilter
+OK: from langchain_classic.retrievers import ContextualCompressionRetriever
+OK: from langchain_community.document_transformers import EmbeddingsRedundantFilter
+OK: from langchain_community.document_transformers import LongContextReorder
+FAIL: from langchain_community.document_compressors.cohere_rerank import CohereRerank -> No module named 'langchain_community.document_compressors.cohere_rerank'
+OK: from langchain_community.embeddings import HuggingFaceInferenceAPIEmbeddings
+OK: from langchain_community.llms import HuggingFaceHub
+OK: from langchain_community.document_loaders import PyPDFLoader
+OK: from langchain_community.document_loaders import Docx2txtLoader
+OK: from langchain_community.vectorstores import Chroma
+OK: from langchain_openai import ChatOpenAI
+OK: from langchain_google_genai import ChatGoogleGenerativeAI
+OK: from langchain_core.prompts import PromptTemplate
+OK: from langchain_core.prompts import ChatPromptTemplate
+OK: from langchain_text_splitters import RecursiveCharacterTextSplitter
+OK: from langchain_text_splitters import CharacterTextSplitter

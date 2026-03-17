@@ -1,0 +1,12 @@
+--- Testing langchain ---
+FAILED: from langchain.retrievers import ContextualCompressionRetriever -> ModuleNotFoundError
+FAILED: from langchain.retrievers.document_compressors import DocumentCompressorPipeline, EmbeddingsFilter -> ModuleNotFoundError
+
+--- Testing langchain_classic ---
+SUCCESS: from langchain_classic.retrievers import ContextualCompressionRetriever
+SUCCESS: from langchain_classic.retrievers.document_compressors import DocumentCompressorPipeline, EmbeddingsFilter
+
+--- Testing langchain_community ---
+SUCCESS: from langchain_community.document_transformers import EmbeddingsRedundantFilter, LongContextReorder
+FAILED: from langchain_community.retrievers import ContextualCompressionRetriever -> ImportError
+FAILED: from langchain_community.retrievers.document_compressors import DocumentCompressorPipeline, EmbeddingsFilter -> ModuleNotFoundError

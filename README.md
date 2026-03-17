@@ -11,28 +11,76 @@ Although Large Language Models (LLMs) are powerful and capable of generating cre
 
 The aim of this project is to build a RAG chatbot in Langchain powered by [OpenAI](https://platform.openai.com/overview), [Google Generative AI](https://ai.google.dev/?hl=en) and [Hugging Face](https://huggingface.co/) **APIs**. You can upload documents in txt, pdf, CSV, or docx formats and chat with your data. Relevant documents will be retrieved and sent to the LLM along with your follow-up questions for accurate answers.
 
-Throughout this project, we examined each component of the RAG system from document loader to conversational retrieval chain. Additionally, we developed a user interface using [streamlit](https://streamlit.io/) application.
+## Project Structure
+
+```
+RAG_chatabot_with_Langchain/
+├── app.py                 # Entry point — run with: streamlit run app.py
+├── config.py              # Constants, paths, configuration
+├── document_loader.py     # Document loading & text splitting
+├── embeddings.py          # Embeddings model selection
+├── retriever.py           # Retriever creation (base, compression, Cohere)
+├── chain.py               # Memory & ConversationalRetrievalChain
+├── ui.py                  # Streamlit UI (sidebar, tabs, chat)
+├── requirements.txt       # Python dependencies
+├── .env.example           # Template for API keys
+├── .gitignore
+├── README.md
+├── RAG_notebook.ipynb     # Jupyter notebook walkthrough
+└── data/
+    ├── docs/              # Sample docs & architecture image
+    ├── tmp/               # Temp uploaded files (auto-created)
+    └── vector_stores/     # Persisted Chroma vector databases
+```
 
 ## Installation <a name="installation"></a>
 
-This project requires Python 3 and the following Python libraries installed:
+This project requires **Python 3.10+** and the following core libraries:
 
-`langchain` ,`langchain-openai`, `langchain-google-genai`, `chromadb`, `streamlit`, `streamlit`
+`langchain`, `langchain-openai`, `langchain-google-genai`, `chromadb`, `streamlit`, `cohere`
 
-The full list of requirements can be found in `requirements.txt`
+The full list of requirements can be found in `requirements.txt`.
 
 ## Instructions <a name="instructions"></a>
 
 To run the app locally:
 
-1. Create a virtual environment: `python -m venv langchain_env`
-2. Activate the virtual environment : `.\langchainenv\Scripts\activate` on Windows.
-3. Run the following command in the directory: `cd RAG_Chatabot_Langchain`
-4. Install the required dependencies `pip install -r requirements.txt`
-5. Start the app: `streamlit run RAG_app.py`
-6. In the sidebar, select the LLM provider (OpenAI, Google Generative AI or HuggingFace), choose an LLM (GPT-3.5, GPT-4, Gemini-pro or Mistral-7B-Instruct-v0.2), adjust its parameters, and insert your API keys.
-7. Create or load a Chroma vectorstore.
-8. Chat with your documents: ask questions and get 🤖 AI answers.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AlaGrine/RAG_chatabot_with_Langchain.git
+   cd RAG_chatabot_with_Langchain
+   ```
+
+2. **Create a virtual environment:**
+   ```bash
+   python -m venv venv
+   ```
+
+3. **Activate the virtual environment:**
+   - Windows: `.\venv\Scripts\activate`
+   - macOS/Linux: `source venv/bin/activate`
+
+4. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **(Optional) Set up API keys via `.env`:**
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your API keys
+   ```
+
+6. **Start the app:**
+   ```bash
+   streamlit run app.py
+   ```
+
+7. In the sidebar, select the LLM provider (OpenAI, Google Generative AI, or HuggingFace), choose an LLM, adjust its parameters, and insert your API keys.
+
+8. Create or load a Chroma vectorstore.
+
+9. Chat with your documents: ask questions and get 🤖 AI answers.
 
 ## Blog post <a name="blog_post"></a>
 
